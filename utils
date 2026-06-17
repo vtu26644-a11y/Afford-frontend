@@ -1,0 +1,40 @@
+logger.js
+priority.js
+export const logEvent = (action, data = {}) => {
+  const logs = JSON.parse(localStorage.getItem("logs")) || [];
+
+  logs.push({
+    action,
+    data,
+    timestamp: new Date().toISOString(),
+  });
+
+  localStorage.setItem("logs", JSON.stringify(logs));
+};
+const weight = {
+  Placement: 3,
+  Result: 2,
+  Event: 1,
+};
+
+export const getTopNotifications = (notifications, limit = 10) => {
+  return [...notifications]
+    .sort((a, b) => {
+      if (weight[b.Type] !== weight[a.Type]) {
+        return weight[b.Type] - weight[a.Type];
+      }
+
+      return new Date(b.Timestamp) - new Date(a.Timestamp);
+    })
+    .slice(0, limit);
+};
+function App() {
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>Campus Notifications</h1>
+      <p>Setup completed successfully.</p>
+    </div>
+  );
+}
+
+export default App;
